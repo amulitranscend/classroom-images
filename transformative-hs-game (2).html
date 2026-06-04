@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build a Transformative High School</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1A4C81; --scarlet:#EF464B; --keppel:#59C3B4; --sky:#ADE0EE;
+  --ink:#16263a; --paper:#f4f7fa; --white:#fff; --muted:#5b6b7d; --line:#d6e1ec;
+  --h1c:#7b4ea3; --h2c:#3f9d72; --h3c:#1A4C81;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;
+  background:radial-gradient(circle at 10% 6%, rgba(89,195,180,.14), transparent 42%),radial-gradient(circle at 90% 96%, rgba(173,224,238,.20), transparent 46%),var(--paper);
+  color:var(--ink);line-height:1.55;min-height:100vh;padding:26px 16px 70px}
+.wrap{max-width:920px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+.kicker{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--keppel);margin-bottom:6px}
+h1{font-family:'Bebas Neue';font-size:clamp(2.4rem,7vw,4rem);color:var(--navy);line-height:.92}
+.sub{color:var(--muted);max-width:600px;margin:10px auto 0;font-size:.95rem}
+.chapters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px auto 6px;max-width:760px}
+.chapters .cp{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:var(--white);border-radius:99px;padding:5px 12px;transition:.3s}
+.chapters .cp.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chapters .cp.done{background:var(--keppel);color:#08312b;border-color:var(--keppel)}
+.rail{display:flex;gap:5px;margin:14px auto 6px;max-width:760px}
+.rail .seg{flex:1;height:6px;border-radius:99px;background:var(--line);transition:background .4s}
+.rail .seg.done{background:var(--keppel)} .rail .seg.active{background:var(--scarlet)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -28px rgba(26,76,129,.5);overflow:hidden}
+.card-top{background:var(--navy);color:#fff;padding:18px 24px}
+.card-top .phase{font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.66rem;color:var(--sky)}
+.card-top h2{font-family:'Bebas Neue';font-size:clamp(1.5rem,4.5vw,2.1rem);letter-spacing:.02em;line-height:1;margin-top:4px}
+.card-body{padding:24px}
+.prompt{font-size:1.02rem;margin-bottom:4px}
+.ground{font-size:.8rem;color:var(--muted);font-style:italic;border-left:3px solid var(--sky);padding-left:12px;margin:14px 0 20px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;width:100%;background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:15px 17px;font-family:'Open Sans';font-size:.95rem;color:var(--ink);cursor:pointer;transition:border-color .18s,transform .12s,background .18s}
+.opt:hover{border-color:var(--keppel);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--keppel);background:rgba(89,195,180,.14)}
+.opt.wrong{border-color:var(--scarlet);background:rgba(239,70,75,.08)}
+.opt.dim{opacity:.5}
+.opt .tag{display:inline-block;font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-right:8px;padding:2px 7px;border-radius:5px;vertical-align:middle}
+.tag.best{background:var(--keppel);color:#08312b}.tag.miss{background:var(--scarlet);color:#fff}
+.feedback{margin-top:18px;padding:16px 18px;border-radius:11px;background:#eef4f9;border:1px solid var(--line);font-size:.9rem;animation:rise .35s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.feedback h4{font-family:'Bebas Neue';letter-spacing:.04em;font-size:1.25rem;color:var(--navy);margin-bottom:6px}
+.feedback .leap{display:inline-block;background:var(--navy);color:#fff;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.feedback p{margin-bottom:8px}.feedback p:last-child{margin-bottom:0}
+.next{margin-top:16px;float:right;background:var(--scarlet);color:#fff;border:none;font-family:'Open Sans';font-weight:700;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase;padding:11px 22px;border-radius:9px;cursor:pointer;transition:filter .15s,transform .12s}
+.next:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.clearfix::after{content:'';display:block;clear:both}
+.scorebar{display:flex;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.chip{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:6px 15px;font-size:.78rem;color:var(--muted)}
+.chip b{color:var(--navy);font-family:'Bebas Neue';font-size:1.05rem;letter-spacing:.03em}
+.cta{background:var(--scarlet);color:#fff;border:none;font-family:'Open Sans';font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem;padding:13px 28px;border-radius:10px;cursor:pointer;transition:.15s}
+.cta:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.cta.navy{background:var(--navy)}.cta:disabled{opacity:.6;cursor:default}
+.hz-chart{position:relative;height:230px;margin:8px 0 18px;border-bottom:2px solid var(--line);border-left:2px solid var(--line)}
+.hz-chart svg{width:100%;height:100%;overflow:visible}
+.hz-axis{position:absolute;font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hz-axis.now{left:0;bottom:-20px}.hz-axis.near{left:46%;bottom:-20px}.hz-axis.far{right:0;bottom:-20px}
+.hz-leg{display:grid;gap:10px;margin-top:26px}
+.hz-leg .l{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--paper)}
+.hz-leg .sw{width:26px;height:6px;border-radius:99px;margin-top:7px;flex-shrink:0}
+.path{fill:none;stroke-width:3.5;stroke-linecap:round}.dash{stroke-dasharray:7 6}
+.builder-intro{font-size:.92rem;margin-bottom:6px}
+.grammar-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.gitem{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.gitem .ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;background:var(--paper)}
+.gitem .ghead .gl{font-weight:700;color:var(--navy);font-size:.9rem}
+.gitem .ghead .gs{font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.gitem[data-state="h2"]{border-color:var(--h2c)}
+.gitem[data-state="h2"] .ghead{background:rgba(63,157,114,.12)}
+.gitem[data-state="h2"] .gs{background:var(--h2c);color:#fff;border-color:var(--h2c)}
+.gitem[data-state="h3"]{border-color:var(--keppel)}
+.gitem[data-state="h3"] .ghead{background:rgba(89,195,180,.14)}
+.gitem[data-state="h3"] .gs{background:var(--keppel);color:#08312b;border-color:var(--keppel)}
+.gbody{display:none;padding:0 15px 14px}
+.gbody.open{display:block;animation:rise .3s}
+.gcompare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.gcol{border-radius:9px;padding:10px 11px;font-size:.78rem;border:2px solid transparent}
+.gcol .ct{font-size:.58rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:5px}
+.gcol.h1c{background:#f3eef8}.gcol.h1c .ct{color:var(--h1c)}
+.gcol.h2c{background:rgba(63,157,114,.10)}.gcol.h2c .ct{color:var(--h2c)}
+.gcol.h3c{background:rgba(89,195,180,.12)}.gcol.h3c .ct{color:#2f8576}
+.gcol.sel{border-color:currentColor;box-shadow:0 0 0 2px rgba(0,0,0,.04)}
+.gcol.h2c.sel{border-color:var(--h2c)}.gcol.h3c.sel{border-color:var(--keppel)}
+.gprov{font-size:.8rem;font-style:italic;color:var(--navy);margin-top:10px;background:#eef4f9;border-radius:8px;padding:9px 11px}
+.gprov b{font-style:normal}
+.choicerow{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.choicebtn{flex:1;min-width:120px;border:2px solid var(--line);border-radius:8px;padding:9px 8px;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:.15s;background:var(--white);color:var(--muted)}
+.choicebtn:hover{border-color:var(--muted)}
+.choicebtn.pick-h2{border-color:var(--h2c);color:var(--h2c)}
+.choicebtn.pick-h2.on{background:var(--h2c);color:#fff}
+.choicebtn.pick-h3{border-color:var(--keppel);color:#2f8576}
+.choicebtn.pick-h3.on{background:var(--keppel);color:#08312b}
+.choicebtn.pick-h1{border-color:var(--h1c);color:var(--h1c)}
+.choicebtn.pick-h1.on{background:var(--h1c);color:#fff}
+@media(max-width:620px){.gcompare{grid-template-columns:1fr}}
+.gmeter{position:sticky;bottom:10px;margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
+.gmeter .top{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;margin-bottom:8px}
+.gmeter .top b{font-family:'Bebas Neue';font-size:1.3rem;color:var(--navy);letter-spacing:.03em}
+.gbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.gbar .fh2{height:100%;background:var(--h2c);transition:width .5s}
+.gbar .fh3{height:100%;background:linear-gradient(90deg,var(--keppel),var(--navy));transition:width .5s}
+.gmeter .hint{font-size:.74rem;color:var(--muted);margin-top:8px}
+.gmeter.reached{border-color:var(--keppel);box-shadow:0 0 0 3px rgba(89,195,180,.25)}
+.scene-wrap{margin-top:6px}
+.scene-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#eaf2f8,#dce9f3);aspect-ratio:16/9;transition:background .6s}
+.scene-stage.h2{background:linear-gradient(180deg,#eaf4ee,#d9ede1)}
+.scene-stage.h3{background:linear-gradient(180deg,#e4f5f1,#cfeee6)}
+.scene-stage svg{width:100%;height:100%;display:block}
+.scene-stage img{width:100%;height:100%;display:block;object-fit:cover;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.scene-badge{position:absolute;top:12px;left:12px;font-family:'Open Sans';font-weight:700;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;border-radius:99px;color:#fff;backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.scene-badge.h1{background:rgba(123,78,163,.92)}
+.scene-badge.h2{background:rgba(63,157,114,.92)}
+.scene-badge.h3{background:rgba(26,76,129,.92)}
+.scene-cap{display:flex;gap:10px;margin-top:12px}
+.scene-cap .b{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:.82rem;background:var(--paper)}
+.scene-cap .b .t{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:4px}
+.scene-cap .b.s1 .t{color:var(--h1c)}.scene-cap .b.s2 .t{color:var(--h2c)}.scene-cap .b.s3 .t{color:#2f8576}
+.toggle-row{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.tg{background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.78rem;cursor:pointer;color:var(--muted);transition:.2s}
+.tg.on1{background:var(--h1c);color:#fff;border-color:var(--h1c)}
+.tg.on2{background:var(--h2c);color:#fff;border-color:var(--h2c)}
+.tg.on3{background:var(--navy);color:#fff;border-color:var(--navy)}
+.speech{font-size:.78rem;font-style:italic}
+.result{text-align:center}
+.result .meter{font-family:'Bebas Neue';font-size:clamp(3rem,12vw,6rem);color:var(--scarlet);line-height:1}
+.result .verdict{font-family:'Bebas Neue';font-size:1.8rem;color:var(--navy);letter-spacing:.02em}
+.ledger{text-align:left;margin:22px auto 0;max-width:660px;display:grid;gap:10px}
+.ledger .row{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;padding:12px 14px;background:var(--paper);border-radius:9px;border:1px solid var(--line)}
+.ledger .dot{width:11px;height:11px;border-radius:3px;margin-top:5px;flex-shrink:0}
+.ledger .dot.g{background:var(--keppel)}.ledger .dot.r{background:var(--scarlet)}.ledger .dot.a{background:var(--h2c)}
+.restart{margin-top:16px;background:var(--navy);color:#fff;border:none;font-family:'Open Sans';font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;padding:12px 26px;border-radius:9px;cursor:pointer}
+.restart:hover{filter:brightness(1.1)}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.northstar{margin-top:24px;padding:18px;border-radius:12px;background:linear-gradient(135deg,var(--navy),#143a64);color:#fff;font-size:.9rem}
+.northstar .star{color:var(--sky);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;display:block;margin-bottom:6px}
+footer{text-align:center;margin-top:26px;font-size:.72rem;color:var(--muted)}
+.center{text-align:center}.mt{margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Bloom 9&#8211;14 &middot; Logic Model v3 &middot; HS Design Commons</div>
+    <h1>Build a Transformative<br>High School</h1>
+    <p class="sub">You are the design coalition. Make the calls that move a school toward the North Star, grapple with all three horizons, and walk out with a journey plan you can actually use.</p>
+  </header>
+  <div class="chapters" id="chapters">
+    <span class="cp" data-c="0">1 &middot; The Calls</span>
+    <span class="cp" data-c="1">2 &middot; Three Horizons</span>
+    <span class="cp" data-c="2">3 &middot; Reshape the Grammar</span>
+    <span class="cp" data-c="3">4 &middot; Walk the Classroom</span>
+    <span class="cp" data-c="4">5 &middot; Your Journey Plan</span>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="card" id="card"></div>
+  <div class="scorebar" id="scorebar"></div>
+  <footer>Grounded in Logic Model v3 and the HS Design Commons deck: the six Leaps, the Mentor Mindset, the four-layer evidence framework, the Three Horizons, the Two Loops, and the grammar of schooling (Tyack &amp; Tobin, 1994).</footer>
+</div>
+<script>
+const IMAGES={"classroom-h1":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/classroom-h1.png","classroom-h2":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/classroom-h2.png","classroom-h3":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/classroom-h3.png","time-h1":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/time-h1.png","time-h2":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/time-h2.png","time-h3":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/time-h3.png","assess-h1":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/assess-h1.png","assess-h2":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/assess-h2.png","assess-h3":"https://raw.githubusercontent.com/amulitranscend/classroom-images/main/assess-h3.png"};
+const SCENES=[
+ {phase:"Foundational \u00b7 Year <0",title:"Before any redesign",leap:"Five Community Conditions",
+  prompt:"A district wants to start redesigning classrooms next month. What does the journey need first?",
+  ground:"v3: the foundational phase builds conviction, clarity, coalition, and readiness so a multi-year journey is possible.",
+  options:[
+   {t:"Build conviction and clarity, assemble a community-based design coalition, and run a readiness assessment before committing to scope.",correct:true,
+    why:"This is the foundational phase. v3 is explicit: build shared belief, prepare the coalition of students, families, leaders, postsecondary partners, employers, and CBOs, and assess capacity, decision power, schedule flexibility, and willingness to protect an R&D space."},
+   {t:"Jump straight to redesigning lessons so the community sees fast wins.",correct:false,
+    why:"Fast wins with no coalition underneath them collapse when leadership churns. Brooklyn STEAM's mid-year pivot was framed as a Conditions problem, not a design problem."},
+   {t:"Have Transcend write the vision and hand it to the school to implement.",correct:false,
+    why:"A vision handed down is not community-based design. The coalition has to include students, families, and local leaders from the start."}]},
+ {phase:"The Engine",title:"How adults show up",leap:"Mentor Mindset",
+  prompt:"A teacher says: \u201CThese kids can't handle college-level text, so I give them the simplified version.\u201D Which stance does v3 ask for?",
+  ground:"v3 names the Mentor Mindset from Yeager's 10-25 as the core adult stance.",
+  options:[
+   {t:"The mentor: high expectations and high support at once. Keep the demanding text, add scaffolding, transparent criteria, honest feedback with warmth.",correct:true,
+    why:"This is the Mentor Mindset. It rejects the false binary between the protector who lowers the bar out of care and the enforcer who raises it without regard for the whole person. When adults shift, student experiences follow."},
+   {t:"The protector: lower the difficulty so no one feels behind.",correct:false,
+    why:"That is the protector stance, one half of the false binary. \u201CI'll make it easier\u201D protects a student out of access to rigor."},
+   {t:"The enforcer: keep the hard text and let students sink or swim.",correct:false,
+    why:"That is the enforcer stance. High demand with no warmth is not the mentor mindset."}]},
+ {phase:"Student Experience",title:"Who gets the hard work",leap:"Leap: High Expectations with Rigorous Learning",
+  prompt:"Your school keeps inquiry-based projects for the honors track only. Your move?",
+  ground:"v3: \u201CWe design against rationing by making challenge, support, and real-world options available to all students.\u201D",
+  options:[
+   {t:"Make intellectually demanding work available to all students, with support, not rationed by track or prior performance.",correct:true,
+    why:"This is the rigor Leap. The industrial model rations rigor by track. Extraordinary learning treats every learner as capable of excellence with access to challenging work, and AI as a thinking partner that extends reasoning rather than bypassing struggle."},
+   {t:"Keep rich projects for honors; the general track needs the basics first.",correct:false,
+    why:"This is exactly the rationing v3 designs against. \u201CBasics first\u201D is how the industrial model concentrates opportunity."},
+   {t:"Drop the projects entirely so the tracks stay even.",correct:false,
+    why:"Leveling down is not equity. Raise access to challenge across the board."}]},
+ {phase:"Student Experience",title:"Whose school it is",leap:"Leap: Agency",
+  prompt:"A student group wants to redesign the advisory schedule. Should students shape school structures?",
+  ground:"v3 Agency: students contribute to school design and advocate for what they need; they shape the environment, not just inhabit it.",
+  options:[
+   {t:"Yes. Students help shape the environment, lead conferences on their own growth, and use goal-setting and reflection routines that build self-knowledge.",correct:true,
+    why:"This is the Agency Leap. Learners take charge in developmentally appropriate ways and impact both their life path and the world around them. Meaningful AI use is guided by student judgment."},
+   {t:"Let students give feedback through a survey, but keep all decisions with adults.",correct:false,
+    why:"A survey is voice without ownership. Real agency means students shape the environment, not just inhabit it."},
+   {t:"Agency comes after academics are solid; structure decisions stay with staff.",correct:false,
+    why:"Holding agency hostage to academics keeps students in passive compliance, the industrial-era default."}]},
+ {phase:"Evidence",title:"How you know it's working",leap:"Four-Layer Evidence Framework",
+  prompt:"A funder asks for proof in year one. The R&D space just launched. Which layer honestly answers \u201Care we building something\u201D now?",
+  ground:"v3 four layers: Reach & Readiness, Experience Quality, Outcome Signal, Long-Horizon Thriving.",
+  options:[
+   {t:"Layer 1, Reach and Readiness: conditions movement, coalition holding, a pilotable LEAPs-aligned design, and the R&D space protected with iteration cycles running.",correct:true,
+    why:"Every partner contributes to Layer 1 regardless of stage. It tells the \u201Care we building something\u201D story. Layer 2 and 3 come later as students move through redesigned experiences."},
+   {t:"Layer 3, Outcome Signal: graduation rates and postsecondary persistence.",correct:false,
+    why:"Layer 3 is the longest-horizon school-level evidence. In an R&D space it emerges around year three, not year one."},
+   {t:"Layer 4, Long-Horizon Thriving: how graduates are doing five years out.",correct:false,
+    why:"Layer 4 names what the North Star means in adult life. v3 calls it largely aspirational given current data collection."}]}
+];
+const GRAMMAR=[
+ {id:"time",label:"Time & Schedule",
+  h1:"Learning cut into 50-minute chunks; a fixed bell schedule with uniform pacing for everyone.",
+  h2:"Longer block periods, a flex hour, or a late-start Wednesday added on. The bell still governs the day, but with more give.",
+  h3:"Flexible pacing and asynchronous options; time flexes around student, family, and community rhythms.",
+  prov:"What if the bell schedule disappeared, and students progressed when ready, not when the calendar advanced?"},
+ {id:"progress",label:"Progression",
+  h1:"Age-based grade levels. Freshman, sophomore, junior, senior. Lockstep advancement.",
+  h2:"Standards-based grading or credit recovery bolted onto the same grade-level structure. Cohorts still move together.",
+  h3:"Progress marked through mastery and milestones; students advance when genuinely ready.",
+  prov:"What if \u201Cfreshman through senior\u201D disappeared and we marked progress through mastery instead of seat time?"},
+ {id:"assess",label:"Assessment & Credential",
+  h1:"Letter grades in courses and a diploma based on credit hours, standardized for all.",
+  h2:"A capstone or portfolio added alongside the transcript. Grades and credits still carry the real weight.",
+  h3:"Growth signaled through demonstrations of learning; a portfolio of impact, creations, and community contributions.",
+  prov:"What if students graduated with a portfolio of impact instead of a transcript built from credit hours?"},
+ {id:"teacher",label:"Adult Roles",
+  h1:"Teachers as sole knowledge holders. Teacher-led instruction as the default mode.",
+  h2:"More group work and project days, plus PD on facilitation. The teacher still front-loads most content.",
+  h3:"Adults primarily coach, intervene, motivate, and connect; AI and tech share direct instruction.",
+  prov:"What if the adult's core job was coaching and connecting, not delivering content from the front of the room?"},
+ {id:"tech",label:"Technology & AI",
+  h1:"Technology bolted on to deliver traditional content more efficiently.",
+  h2:"AI literacy lessons and an acceptable-use policy added. AI sits beside the model rather than inside it.",
+  h3:"AI embedded in the core architecture; every student leaves a creator and designer using AI as a thinking partner.",
+  prov:"Instead of students as mere users of technology, what if every student left a creator, designer, and innovator with AI?"},
+ {id:"place",label:"Where Learning Happens",
+  h1:"Five days on campus for all; one teacher to 25-30 students in a classroom.",
+  h2:"Occasional field trips, guest speakers, or a senior internship week added to the campus calendar.",
+  h3:"Learning balanced thoughtfully across school, home, community, and virtual spaces.",
+  prov:"What if learning was not bound to the classroom, but balanced across community, workplace, and virtual spaces?"},
+ {id:"family",label:"Family & Community",
+  h1:"Parents as occasional volunteers; community kept outside the work of learning.",
+  h2:"More family events, a community advisory night, and partner orgs invited to showcase. Decisions still sit with staff.",
+  h3:"Families as true partners; businesses, colleges, and nonprofits co-own learning; every student has a personal board of mentors.",
+  prov:"What if every student had a personal board of mentors: family, educators, employers, and community guiding their purpose?"},
+ {id:"extra",label:"Academics & Real World",
+  h1:"Extracurriculars separated from academic learning; learning disconnected from real life.",
+  h2:"Real-world examples woven into existing units and a project fair at year's end. The core curriculum stays put.",
+  h3:"Real community challenges, workplace immersion, and purpose woven into core learning.",
+  prov:"What if learning centered on real community problems with an authentic audience, not someday-relevance?"}
+];
+const VSCENES=[
+ {id:"classroom",title:"Tuesday, 9:00 a.m.",leap:"Adult roles + rigor",
+  h1:{t:"1st Horizon \u00b7 today",cap:"Rows facing forward. One adult delivers content. Maya copies notes and waits.",say:"\u201CAm I even allowed to ask a different question?\u201D"},
+  h2:{t:"2nd Horizon \u00b7 incremental",cap:"Desks in pods now, and a project day on Fridays. Most of the week, the teacher still front-loads content.",say:"\u201CGroup work is better, but I'm still mostly waiting to be told what to do.\u201D"},
+  h3:{t:"3rd Horizon \u00b7 reshaped",cap:"Maya works on a real problem with a small group. The adult coaches and asks her to defend her thinking.",say:"\u201CMy mentor pushed me to back this up with evidence.\u201D"}},
+ {id:"time",title:"Wednesday, midday",leap:"Time + progression",
+  h1:{t:"1st Horizon \u00b7 today",cap:"The bell cuts Maya off mid-idea. Everyone moves at the same pace whether ready or not.",say:"\u201CI was just getting it, and now the period's over.\u201D"},
+  h2:{t:"2nd Horizon \u00b7 incremental",cap:"A longer block and a flex hour give more room. The bell and the grade-level calendar still run the day.",say:"\u201CThe block helps, but I still move on when the schedule says, not when I'm ready.\u201D"},
+  h3:{t:"3rd Horizon \u00b7 reshaped",cap:"Maya advances when she shows mastery. Her schedule flexes around a community internship.",say:"\u201CI move on when I've actually got it, not when the clock says so.\u201D"}},
+ {id:"assess",title:"Friday, exhibition day",leap:"Assessment + purpose",
+  h1:{t:"1st Horizon \u00b7 today",cap:"A letter grade comes back on a test. The work disappears into a gradebook.",say:"\u201CI got a B. I'm not sure what I actually learned.\u201D"},
+  h2:{t:"2nd Horizon \u00b7 incremental",cap:"She builds a capstone project for a rubric, added alongside her regular graded courses.",say:"\u201CThe project felt real, but my GPA is still what everyone looks at.\u201D"},
+  h3:{t:"3rd Horizon \u00b7 reshaped",cap:"Maya presents a public product to a real audience and adds it to her portfolio of impact.",say:"\u201CPeople in my community saw what I built, and gave me real feedback.\u201D"}}
+];
+let chapter=0, idx=0, answered=false;
+const ledger=[];
+let grammarChoice={}; // id -> 'h2' | 'h3'
+let vIndex=0, vShown="h1";
+const railEl=document.getElementById('rail');
+const cardEl=document.getElementById('card');
+const scoreEl=document.getElementById('scorebar');
+const chapEls=[...document.querySelectorAll('.chapters .cp')];
+function setChapters(){chapEls.forEach((e,i)=>{e.className='cp'+(i<chapter?' done':(i===chapter?' active':''));});}
+function setRail(total,active,allDone){railEl.innerHTML='';for(let i=0;i<total;i++){const s=document.createElement('div');s.className='seg'+(allDone?' done':(i<active?' done':(i===active?' active':'')));railEl.appendChild(s);}}
+function scrollTop(){cardEl.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderScene(){
+  chapter=0;setChapters();setRail(SCENES.length,idx,false);answered=false;
+  const sc=SCENES[idx];
+  cardEl.innerHTML='<div class="card-top"><div class="phase">Chapter 1 \u00b7 '+sc.phase+'</div><h2>'+sc.title+'</h2></div>'+
+   '<div class="card-body"><p class="prompt">'+sc.prompt+'</p><p class="ground">'+sc.ground+'</p>'+
+   '<div class="opts" id="opts">'+sc.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('')+'</div><div id="fb"></div></div>';
+  document.querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
+  updateScore1();
+}
+function updateScore1(){const c=ledger.filter(x=>x.correct).length;scoreEl.innerHTML='<div class="chip">Sound calls <b>'+c+'</b></div><div class="chip">Made <b>'+ledger.length+'</b> of '+SCENES.length+'</div>';}
+function choose(i){
+  if(answered)return;answered=true;
+  const sc=SCENES[idx],chosen=sc.options[i];
+  ledger.push({leap:sc.leap,correct:chosen.correct,best:sc.options.find(o=>o.correct).t});
+  document.querySelectorAll('#opts .opt').forEach((b,bi)=>{b.disabled=true;const o=sc.options[bi];
+    if(o.correct){b.classList.add('correct');b.innerHTML='<span class="tag best">v3 move</span>'+o.t;}
+    else if(bi===i){b.classList.add('wrong');b.innerHTML='<span class="tag miss">off-model</span>'+o.t;}
+    else b.classList.add('dim');});
+  const last=idx===SCENES.length-1;
+  document.getElementById('fb').innerHTML='<div class="feedback"><span class="leap">'+sc.leap+'</span><h4>'+(chosen.correct?"That's the v3 move.":"Worth pausing here.")+'</h4><p>'+chosen.why+'</p>'+(chosen.correct?'':'<p><b>The v3 move:</b> '+sc.options.find(o=>o.correct).t+'</p>')+'<button class="next" id="nextBtn">'+(last?'Now zoom out: the Three Horizons':'Next call')+'</button><div class="clearfix"></div></div>';
+  document.getElementById('nextBtn').addEventListener('click',()=>{if(last){renderHorizons();}else{idx++;renderScene();scrollTop();}});
+  updateScore1();
+}
+function renderHorizons(){
+  chapter=1;setChapters();setRail(1,0,true);scoreEl.innerHTML='';
+  cardEl.innerHTML='<div class="card-top"><div class="phase">Chapter 2 \u00b7 The strategic frame</div><h2>The Three Horizons</h2></div>'+
+   '<div class="card-body"><p class="prompt">Every call you just made lives somewhere on this curve. Transformative work means knowing which horizon you are in, and being honest about the difference.</p>'+
+   '<div class="hz-chart"><svg viewBox="0 0 600 230" preserveAspectRatio="none">'+
+     '<path class="path" d="M0,40 C140,40 200,120 320,180 C420,225 520,228 600,228" stroke="var(--h1c)"/>'+
+     '<path class="path" d="M0,210 C120,150 220,55 320,55 C430,55 500,150 600,210" stroke="var(--h2c)"/>'+
+     '<path class="path dash" d="M0,225 C160,222 300,170 420,90 C500,40 560,30 600,24" stroke="var(--h3c)"/>'+
+   '</svg><span class="hz-axis now">Now</span><span class="hz-axis near">Near future</span><span class="hz-axis far">Far future</span></div>'+
+   '<div class="hz-leg">'+
+     '<div class="l"><span class="sw" style="background:var(--h1c)"></span><span><b>1st Horizon.</b> The current paradigm: today\'s assumptions, data, and infrastructure. The school as it runs now. It declines as the world it was built for fades.</span></div>'+
+     '<div class="l"><span class="sw" style="background:var(--h2c)"></span><span><b>2nd Horizon.</b> Incremental adjustments and transformational experiments inside the existing model. This is real, necessary bridge work: it prepares the full community to eventually adopt what the new paradigm pilots. The trap is mistaking it for the destination.</span></div>'+
+     '<div class="l"><span class="sw" style="background:var(--h3c)"></span><span><b>3rd Horizon.</b> Emerging paradigms and innovations. Pockets of the future, found in the present. This is where the grammar of schooling itself gets reshaped.</span></div>'+
+   '</div>'+
+   '<div class="northstar mt"><span class="star">The honest tension</span>The improvement-versus-transformation pull is real, and teams often use the same words for fundamentally different things. The Two Loops hold both at once: a leader and team improve the old paradigm (Horizon 2 bridge moves) while a separate team builds a genuinely new paradigm in a protected R&D space (Horizon 3). That is the ambidextrous challenge.</div>'+
+   '<div class="center mt"><button class="cta" id="toGrammar">Try it: work all three horizons</button></div></div>';
+  document.getElementById('toGrammar').addEventListener('click',renderGrammar);
+}
+function renderGrammar(){
+  chapter=2;setChapters();setRail(1,0,true);scoreEl.innerHTML='';
+  cardEl.innerHTML='<div class="card-top"><div class="phase">Chapter 3 \u00b7 The 3rd Horizon test</div><h2>Reshape the Grammar</h2></div>'+
+   '<div class="card-body"><p class="builder-intro">In 1994, Tyack and Tobin named the <b>grammar of schooling</b>: the deep, taken-for-granted rules that organize how schools work, often invisibly. For each element, sit with all three horizons. The 2nd Horizon move is genuinely useful bridge work. The question is whether it reshapes the grammar or just improves the old model.</p>'+
+   '<p class="ground">The deck\'s criterion for reaching the 3rd Horizon: does the model answer at least <b>3</b> of the provocations? For each element, choose the horizon you will commit to. Only 3rd Horizon choices reshape the grammar.</p>'+
+   '<div class="grammar-grid" id="ggrid">'+
+   GRAMMAR.map(g=>'<div class="gitem" id="gi-'+g.id+'" data-state="h1">'+
+       '<div class="ghead" data-g="'+g.id+'"><span class="gl">'+g.label+'</span><span class="gs" id="gs-'+g.id+'">Not yet chosen</span></div>'+
+       '<div class="gbody" id="gb-'+g.id+'">'+
+         '<div class="gcompare">'+
+           '<div class="gcol h1c" id="c1-'+g.id+'"><div class="ct">1st Horizon \u00b7 today</div>'+g.h1+'</div>'+
+           '<div class="gcol h2c" id="c2-'+g.id+'"><div class="ct">2nd Horizon \u00b7 incremental</div>'+g.h2+'</div>'+
+           '<div class="gcol h3c" id="c3-'+g.id+'"><div class="ct">3rd Horizon \u00b7 reshaped</div>'+g.h3+'</div>'+
+         '</div>'+
+         '<div class="gprov"><b>Provocation:</b> '+g.prov+'</div>'+
+         '<div class="choicerow">'+
+           '<button class="choicebtn pick-h2" data-g="'+g.id+'" data-h="h2">Commit to the 2nd Horizon move</button>'+
+           '<button class="choicebtn pick-h3" data-g="'+g.id+'" data-h="h3">Reshape it: 3rd Horizon</button>'+
+         '</div>'+
+       '</div></div>').join('')+
+   '</div>'+
+   '<div class="gmeter" id="gmeter"><div class="top"><span>Horizon choices</span><b id="gcount">0 reshaped</b></div>'+
+   '<div class="gbar"><div class="fh2" id="gfh2" style="width:0"></div><div class="fh3" id="gfh3" style="width:0"></div></div>'+
+   '<div class="hint" id="ghint">Reshape at least 3 elements to cross into the 3rd Horizon.</div></div>'+
+   '<div class="center mt" id="grammarNextWrap" style="display:none"><button class="cta navy" id="toScene">See what this feels like for a student</button></div></div>';
+  document.querySelectorAll('.ghead').forEach(h=>h.addEventListener('click',()=>{document.getElementById('gb-'+h.dataset.g).classList.toggle('open');}));
+  document.querySelectorAll('.choicebtn').forEach(b=>b.addEventListener('click',()=>pickGrammar(b.dataset.g,b.dataset.h)));
+  document.getElementById('toScene').addEventListener('click',()=>{vIndex=0;vShown='h1';renderScene4();scrollTop();});
+  updateGrammarMeter();
+}
+function pickGrammar(id,h){
+  if(grammarChoice[id]===h){delete grammarChoice[id];}else{grammarChoice[id]=h;}
+  const item=document.getElementById('gi-'+id),stat=document.getElementById('gs-'+id);
+  const cur=grammarChoice[id];
+  item.setAttribute('data-state',cur||'h1');
+  stat.textContent=cur==='h3'?'3rd Horizon':(cur==='h2'?'2nd Horizon':'Not yet chosen');
+  // highlight chosen column + button
+  ['c1-','c2-','c3-'].forEach(p=>document.getElementById(p+id).classList.remove('sel'));
+  if(cur==='h2')document.getElementById('c2-'+id).classList.add('sel');
+  if(cur==='h3')document.getElementById('c3-'+id).classList.add('sel');
+  document.querySelectorAll('.choicebtn[data-g="'+id+'"]').forEach(b=>b.classList.toggle('on',b.dataset.h===cur));
+  updateGrammarMeter();
+}
+function updateGrammarMeter(){
+  const vals=Object.values(grammarChoice);
+  const h3=vals.filter(v=>v==='h3').length, h2=vals.filter(v=>v==='h2').length;
+  document.getElementById('gcount').textContent=h3+' reshaped';
+  document.getElementById('gfh2').style.width=(h2/7*100)+'%';
+  document.getElementById('gfh3').style.width=(h3/7*100)+'%';
+  const m=document.getElementById('gmeter'),hint=document.getElementById('ghint'),nextWrap=document.getElementById('grammarNextWrap');
+  if(h3>=3){m.classList.add('reached');hint.innerHTML='<b style="color:#2f8576">3rd Horizon reached.</b> '+h3+' elements reshape the grammar'+(h2?', '+h2+' on the 2nd Horizon bridge':'')+'. Keep going, or move on.';nextWrap.style.display='block';}
+  else{m.classList.remove('reached');hint.textContent='Reshape at least 3 elements to cross into the 3rd Horizon. '+(3-h3)+' to go. ('+h2+' on the 2nd Horizon bridge so far.)';nextWrap.style.display=h3>0||h2>0?'block':'none';}
+}
+function avatarSVG(state){
+  // state h1 (passive/grey), h2 (transitional/green), h3 (engaged/teal+spark)
+  const skin = state==='h3'?'#f0c9a8':(state==='h2'?'#e8c6a6':'#d9c4b0');
+  const shirt = state==='h3'?'var(--keppel)':(state==='h2'?'var(--h2c)':'#9aa7b3');
+  const lean = state==='h3'?0:(state==='h2'?3:6);
+  const mouth = state==='h3'
+    ?'<path d="M-7,7 Q0,13 7,7" stroke="#7a4a2b" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    :(state==='h2'
+      ?'<path d="M-6,8 Q0,10 6,8" stroke="#7a4a2b" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      :'<line x1="-6" y1="9" x2="6" y2="9" stroke="#7a4a2b" stroke-width="2" stroke-linecap="round"/>');
+  const spark = state==='h3'
+    ?'<g opacity="0.9"><circle cx="34" cy="-44" r="3" fill="var(--scarlet)"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="-30" cy="-50" r="2.4" fill="var(--sky)"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle></g>'
+    :'';
+  return '<g transform="translate(0,'+lean+') rotate('+(lean*0.6)+')">'+spark+
+    '<ellipse cx="0" cy="60" rx="34" ry="9" fill="rgba(0,0,0,0.07)"/>'+
+    '<rect x="-22" y="6" width="44" height="44" rx="16" fill="'+shirt+'"/>'+
+    '<circle cx="0" cy="-18" r="22" fill="'+skin+'"/>'+
+    '<path d="M-22,-22 Q0,-44 22,-22 L22,-30 Q0,-46 -22,-30 Z" fill="#3a2a1d"/>'+
+    '<circle cx="-8" cy="-20" r="2.6" fill="#3a2a1d"/><circle cx="8" cy="-20" r="2.6" fill="#3a2a1d"/>'+
+    '<g transform="translate(0,-9)">'+mouth+'</g></g>';
+}
+function rows(x,y){let s='';for(let r=0;r<2;r++)for(let c=0;c<4;c++){s+='<rect x="'+(x+c*40)+'" y="'+(y+r*22)+'" width="26" height="14" rx="3" fill="#c4cdd6"/>';}return s;}
+function pods(x,y){let s='';const col='var(--h2c)';for(let g=0;g<2;g++){const gx=x+g*120;s+='<g>';for(let i=0;i<4;i++){const a=i*Math.PI/2;s+='<circle cx="'+(gx+Math.cos(a)*16)+'" cy="'+(y+Math.sin(a)*14)+'" r="6" fill="'+col+'" opacity="0.7"/>';}s+='</g>';}return s;}
+function miniPeople(x,y,n,col){let s='';for(let i=0;i<n;i++){s+='<g transform="translate('+(x+i*26)+','+y+')"><circle cx="0" cy="0" r="7" fill="'+col+'"/><rect x="-7" y="8" width="14" height="16" rx="5" fill="'+col+'" opacity="0.6"/></g>';}return s;}
+function milestone(x,y,done){return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="0" r="13" fill="'+(done?'var(--keppel)':'#fff')+'" stroke="var(--keppel)" stroke-width="2.5"/>'+(done?'<path d="M-5,0 L-1,4 L6,-5" stroke="#08312b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>';}
+function sceneSVG(v,state){
+  let room='';
+  if(v.id==='classroom'){
+    if(state==='h1')room='<g><rect x="360" y="40" width="180" height="80" rx="4" fill="#cfd8e0"/><text x="450" y="86" text-anchor="middle" font-size="12" fill="#6b7884" font-family="Open Sans">chalkboard</text>'+rows(70,150)+'<circle cx="450" cy="160" r="14" fill="#b9c4cf"/><text x="450" y="186" text-anchor="middle" font-size="9" fill="#6b7884" font-family="Open Sans">teacher talks</text>';
+    else if(state==='h2')room='<g><rect x="360" y="40" width="180" height="74" rx="6" fill="#fff" stroke="var(--h2c)" stroke-width="2"/><text x="450" y="74" text-anchor="middle" font-size="11" fill="var(--h2c)" font-family="Open Sans" font-weight="700">project day Fridays</text>'+pods(110,160)+'<text x="170" y="200" text-anchor="middle" font-size="9" fill="#6b7884" font-family="Open Sans">pods, but teacher-led most days</text>';
+    else room='<g><circle cx="430" cy="150" r="42" fill="none" stroke="var(--keppel)" stroke-width="3"/><text x="430" y="118" text-anchor="middle" font-size="11" fill="var(--navy)" font-family="Open Sans" font-weight="700">small group</text>'+miniPeople(390,160,3,'var(--keppel)')+'<rect x="80" y="60" width="120" height="60" rx="8" fill="#fff" stroke="var(--keppel)" stroke-width="2"/><text x="140" y="95" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Open Sans">real problem</text><text x="140" y="108" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Open Sans">+ AI as partner</text><circle cx="300" cy="60" r="16" fill="#dfeee9" stroke="var(--keppel)" stroke-width="2"/><text x="300" y="64" text-anchor="middle" font-size="9" fill="var(--navy)" font-family="Open Sans">coach</text>';
+  }else if(v.id==='time'){
+    if(state==='h1')room='<g><circle cx="300" cy="80" r="40" fill="#fff" stroke="#b9c4cf" stroke-width="3"/><line x1="300" y1="80" x2="300" y2="52" stroke="#6b7884" stroke-width="3" stroke-linecap="round"/><line x1="300" y1="80" x2="322" y2="80" stroke="#6b7884" stroke-width="3" stroke-linecap="round"/><text x="300" y="145" text-anchor="middle" font-size="11" fill="#6b7884" font-family="Open Sans">the bell decides</text>'+rows(90,175);
+    else if(state==='h2')room='<g><rect x="150" y="55" width="300" height="34" rx="8" fill="#fff" stroke="var(--h2c)" stroke-width="2"/><text x="300" y="77" text-anchor="middle" font-size="11" fill="var(--h2c)" font-family="Open Sans" font-weight="700">longer block + flex hour</text><circle cx="470" cy="72" r="22" fill="none" stroke="#b9c4cf" stroke-width="2.5"/><line x1="470" y1="72" x2="470" y2="57" stroke="#9aa7b3" stroke-width="2.5" stroke-linecap="round"/><line x1="470" y1="72" x2="483" y2="72" stroke="#9aa7b3" stroke-width="2.5" stroke-linecap="round"/><text x="300" y="135" text-anchor="middle" font-size="9" fill="#6b7884" font-family="Open Sans">more room, same calendar</text>'+rows(90,170);
+    else room='<g><text x="300" y="60" text-anchor="middle" font-size="13" fill="var(--navy)" font-family="Bebas Neue" letter-spacing="1">PROGRESS WHEN READY</text>'+milestone(120,90,true)+milestone(250,90,true)+milestone(380,90,false)+'<rect x="430" y="150" width="110" height="46" rx="8" fill="#fff" stroke="var(--keppel)" stroke-width="2"/><text x="485" y="170" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Open Sans">community</text><text x="485" y="183" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Open Sans">internship</text>';
+  }else{
+    if(state==='h1')room='<g><rect x="380" y="50" width="150" height="100" rx="6" fill="#fff" stroke="#b9c4cf" stroke-width="2"/><text x="455" y="105" text-anchor="middle" font-size="42" fill="#b5474b" font-family="Bebas Neue">B</text><text x="455" y="135" text-anchor="middle" font-size="10" fill="#6b7884" font-family="Open Sans">a grade in a gradebook</text>'+rows(80,175);
+    else if(state==='h2')room='<g><rect x="360" y="45" width="100" height="80" rx="6" fill="#fff" stroke="#b9c4cf" stroke-width="2"/><text x="410" y="92" text-anchor="middle" font-size="30" fill="#9aa7b3" font-family="Bebas Neue">GPA</text><rect x="470" y="55" width="70" height="60" rx="6" fill="#fff" stroke="var(--h2c)" stroke-width="2"/><text x="505" y="82" text-anchor="middle" font-size="9" fill="var(--h2c)" font-family="Open Sans" font-weight="700">capstone</text><text x="505" y="96" text-anchor="middle" font-size="8" fill="var(--h2c)" font-family="Open Sans">added on</text><text x="450" y="150" text-anchor="middle" font-size="9" fill="#6b7884" font-family="Open Sans">portfolio beside the transcript</text>';
+    else room='<g><rect x="350" y="40" width="200" height="74" rx="8" fill="#fff" stroke="var(--keppel)" stroke-width="2"/><text x="450" y="70" text-anchor="middle" font-size="11" fill="var(--navy)" font-family="Open Sans" font-weight="700">Portfolio of impact</text><text x="450" y="90" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Open Sans">creations &middot; contributions</text>'+miniPeople(150,70,4,'var(--navy)')+'<text x="170" y="120" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Open Sans">real audience</text>';
+  }
+  return '<svg viewBox="0 0 600 220">'+room+'<g transform="translate(230,150) scale(1.05)">'+avatarSVG(state)+'</g></svg>';
+}
+function sceneStage(v,state){
+  const key=v.id+'-'+state;
+  const badgeTxt=state==='h3'?'3rd Horizon':(state==='h2'?'2nd Horizon':'1st Horizon');
+  const badge='<div class="scene-badge '+state+'">'+badgeTxt+'</div>';
+  const src=(typeof IMAGES!=='undefined')?IMAGES[key]:null;
+  if(src){
+    // SVG sits behind as a fallback; the image covers it. If the image fails, removing it reveals the SVG.
+    const fallbackLayer='<div style="position:absolute;inset:0">'+sceneSVG(v,state)+'</div>';
+    const img='<img src="'+src+'" alt="Maya in a '+badgeTxt+' classroom" style="position:absolute;inset:0" onerror="this.parentNode.removeChild(this);">';
+    return fallbackLayer+img+badge;
+  }
+  return sceneSVG(v,state)+badge;
+}
+function renderScene4(){
+  chapter=3;setChapters();setRail(VSCENES.length,vIndex,false);scoreEl.innerHTML='';
+  const v=VSCENES[vIndex],last=vIndex===VSCENES.length-1;
+  const stageCls=vShown==='h3'?'h3':(vShown==='h2'?'h2':'');
+  const capCls=vShown==='h3'?'s3':(vShown==='h2'?'s2':'s1');
+  cardEl.innerHTML='<div class="card-top"><div class="phase">Chapter 4 \u00b7 '+v.leap+'</div><h2>'+v.title+'</h2></div>'+
+   '<div class="card-body"><p class="prompt">Meet Maya, a student in this school. Step through all three horizons and watch how each one actually lands for her. Notice how close the 2nd Horizon can feel to the 3rd, and how different it still is.</p>'+
+   '<div class="toggle-row"><button class="tg '+(vShown==='h1'?'on1':'')+'" data-h="h1">1st Horizon</button><button class="tg '+(vShown==='h2'?'on2':'')+'" data-h="h2">2nd Horizon</button><button class="tg '+(vShown==='h3'?'on3':'')+'" data-h="h3">3rd Horizon</button></div>'+
+   '<div class="scene-wrap"><div class="scene-stage '+stageCls+'" id="stage">'+sceneStage(v,vShown)+'</div>'+
+   '<div class="scene-cap"><div class="b '+capCls+'" style="flex:1"><div class="t">'+v[vShown].t+'</div><div>'+v[vShown].cap+'</div><div class="speech mt" style="margin-top:8px;color:var(--navy)">'+v[vShown].say+'</div></div></div></div>'+
+   '<div class="center mt"><button class="cta '+(last?'navy':'')+'" id="sceneNext">'+(last?'Build your journey plan':'Next moment in Maya\'s week')+'</button></div></div>';
+  document.querySelectorAll('.toggle-row .tg').forEach(b=>b.addEventListener('click',()=>{vShown=b.dataset.h;renderScene4();}));
+  document.getElementById('sceneNext').addEventListener('click',()=>{if(last){renderResult();}else{vIndex++;vShown='h1';renderScene4();scrollTop();}});
+}
+function renderResult(){
+  chapter=4;setChapters();setRail(1,0,true);
+  const correct=ledger.filter(x=>x.correct).length,total=ledger.length;
+  const vals=Object.values(grammarChoice);
+  const h3=vals.filter(v=>v==='h3').length, h2=vals.filter(v=>v==='h2').length;
+  const reached3=h3>=3;
+  let verdict,note;
+  if(correct===total&&reached3){verdict="You built a transformative high school.";note="Every call held the line on Logic Model v3, and your model reshapes the grammar of schooling in at least three places rather than layering programs on old structures. That is 3rd Horizon work: pockets of the future, built in the present.";}
+  else if(correct>=4&&reached3){verdict="A real 3rd Horizon model, with a drift or two.";note="You crossed into the 3rd Horizon, and most calls aligned to v3. The misses are where transformative schools quietly slide back toward the industrial model. Check them below.";}
+  else if(reached3){verdict="Bold vision, shaky foundation.";note="You reshaped the grammar, which is the hard imaginative move. But several day-to-day calls reverted to familiar habits. 3rd Horizon vision still needs the v3 fundamentals underneath it to hold.";}
+  else if(h2>=3&&correct>=4){verdict="Strong 2nd Horizon bridge.";note="Your calls were sound and you committed to real bridge moves, but most elements stayed inside the existing model. This is genuinely useful work that prepares the community for the new paradigm. The leap to the 3rd Horizon means questioning the grammar itself in at least three places.";}
+  else if(correct>=4){verdict="Solid practice, mostly 1st and 2nd Horizon.";note="Your calls were sound, but the grammar mostly stayed intact. Good improvement work. Transformation means reshaping the grammar, not only refining the old model.";}
+  else{verdict="Still an industrial-era school.";note="The choices mostly preserved the old model with new language on top, and the grammar stayed intact. No judgment: this is exactly the gap the Design Commons exists to close.";}
+  let rws='';ledger.forEach(x=>{rws+='<div class="row"><span class="dot '+(x.correct?'g':'r')+'"></span><span><b>'+x.leap+'.</b> '+(x.correct?'You made the v3 move.':'Drifted off-model. The v3 move: '+x.best)+'</span></div>';});
+  let gws='';GRAMMAR.forEach(g=>{const c=grammarChoice[g.id];if(c==='h3')gws+='<div class="row"><span class="dot g"></span><span><b>'+g.label+'.</b> 3rd Horizon. Reshaped: '+g.h3+'</span></div>';else if(c==='h2')gws+='<div class="row"><span class="dot a"></span><span><b>'+g.label+'.</b> 2nd Horizon bridge: '+g.h2+'</span></div>';});
+  cardEl.innerHTML='<div class="card-top"><div class="phase">Chapter 5 \u00b7 Portfolio at a glance</div><h2>Your journey plan</h2></div>'+
+   '<div class="card-body result"><div class="meter">'+correct+'/'+total+'</div><div class="verdict">'+verdict+'</div>'+
+   '<p style="color:var(--muted);max-width:620px;margin:12px auto 0;font-size:.92rem">'+note+'</p>'+
+   '<div class="chip mt" style="display:inline-block">Grammar: <b style="color:var(--navy);font-family:\'Bebas Neue\'">'+h3+'</b> reshaped (3rd Horizon) &middot; <b style="color:var(--h2c);font-family:\'Bebas Neue\'">'+h2+'</b> bridge moves (2nd Horizon) &middot; '+(reached3?'3rd Horizon reached':'short of the 3rd Horizon')+'</div>'+
+   '<div class="ledger">'+rws+gws+'</div>'+
+   '<div class="northstar"><span class="star">The North Star</span>Thriving young adults who are healthy and whole, known and valued, and prepared to navigate meaningful options after high school, with the skills, relationships, and agency to contribute to a more just society. Your selections below become the starting template for the next phase.</div>'+
+   '<div class="btnrow"><button class="cta" id="dl">Download your journey plan</button><button class="cta navy" id="pr">Print or save as PDF</button><button class="restart" id="cp">Copy as text</button><button class="restart" id="restart">Walk again</button></div>'+
+   '<p id="dlnote" style="font-size:.72rem;color:var(--muted);margin-top:10px"></p></div>';
+  scoreEl.innerHTML='<div class="chip">Sound calls <b>'+correct+'/'+total+'</b></div><div class="chip">Reshaped <b>'+h3+'/7</b></div>';
+  document.getElementById('dl').addEventListener('click',()=>downloadPlan(correct,total,h3,h2,reached3,verdict));
+  document.getElementById('pr').addEventListener('click',()=>printPlan(correct,total,h3,h2,reached3,verdict));
+  document.getElementById('cp').addEventListener('click',()=>copyPlan(correct,total,h3,h2,reached3,verdict));
+  document.getElementById('restart').addEventListener('click',()=>{idx=0;answered=false;ledger.length=0;grammarChoice={};vIndex=0;vShown='h1';renderScene();document.querySelector('header').scrollIntoView({behavior:'smooth'});});
+}
+/* ---------- Build the plan as structured data, then render to HTML / text ---------- */
+function buildPlan(correct,total,h3,h2,reached3,verdict){
+  const calls = ledger.map(x=>({
+    leap:x.leap,
+    ok:x.correct,
+    line: x.correct ? "Held the v3 move." : ("Drifted off-model. The v3 move: "+x.best)
+  }));
+  const grammar = GRAMMAR.map(g=>{
+    const c=grammarChoice[g.id];
+    return {
+      label:g.label,
+      horizon: c==='h3'?'3rd Horizon':(c==='h2'?'2nd Horizon':'Open'),
+      move: c==='h3'?g.h3:(c==='h2'?g.h2:("Provocation to grapple with: "+g.prov))
+    };
+  });
+  const prompts=[
+    "Name your scope: 1A whole-school vision, 1B single experience, or a protected R&D space for the 3rd Horizon work.",
+    "Two Loops: who leads the old paradigm (Horizon 2 bridge moves) and who leads the new paradigm in the protected space? How will they coordinate?",
+    "For each 3rd Horizon commitment, what is the smallest pilotable version with 20 to 50 students?",
+    "For each 2nd Horizon bridge move, which step paves the way for the community to eventually adopt the new paradigm? What staff mindset shift does it require?",
+    "Readiness check (5 Conditions): conviction, clarity, capacity, coalition, culture. Where are you strong, where are you thin?",
+    "Evidence plan: what Layer 1 (reach and readiness) signals will you collect in year one? Which partner administers the Leaps Survey?",
+    "Name the honest tension on your team: where are people using the same words for improvement and transformation?"
+  ];
+  const summary = "v3-aligned calls: "+correct+" of "+total+".  Grammar elements reshaped to the 3rd Horizon: "+h3+" of 7.  2nd Horizon bridge moves committed: "+h2+".  "+(reached3?"This model crosses into the 3rd Horizon.":"This model has not yet crossed into the 3rd Horizon (reshape at least 3 elements).");
+  return {date:new Date().toLocaleDateString(),verdict,summary,calls,grammar,prompts};
+}
+
+function planHTML(P){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const callRows=P.calls.map(c=>'<div class="row"><span class="dot '+(c.ok?'g':'r')+'"></span><div><b>'+esc(c.leap)+'</b><br><span class="m">'+esc(c.line)+'</span></div></div>').join('');
+  const gramRows=P.grammar.map(g=>{const cls=g.horizon==='3rd Horizon'?'g':(g.horizon==='2nd Horizon'?'a':'o');return '<div class="row"><span class="dot '+cls+'"></span><div><b>'+esc(g.label)+'</b> <span class="tag '+cls+'">'+esc(g.horizon)+'</span><br><span class="m">'+esc(g.move)+'</span></div></div>';}).join('');
+  const promptRows=P.prompts.map((p,i)=>'<li>'+esc(p)+'</li>').join('');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bloom 9\u201314 Design Journey Plan</title>'+
+  '<style>'+
+  '@page{margin:0.7in}'+
+  'body{font-family:Georgia,\"Times New Roman\",serif;color:#16263a;line-height:1.5;max-width:760px;margin:0 auto;padding:34px 26px 60px}'+
+  '.band{background:#1A4C81;color:#ADE0EE;font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:.12em;font-size:10px;padding:8px 12px;border-radius:6px;margin-bottom:18px}'+
+  'h1{font-family:Arial,Helvetica,sans-serif;color:#1A4C81;font-size:30px;margin:0 0 4px}'+
+  '.meta{color:#5b6b7d;font-size:13px;margin-bottom:18px}'+
+  'h2{font-family:Arial,Helvetica,sans-serif;color:#1A4C81;font-size:18px;border-bottom:2px solid #d6e1ec;padding-bottom:5px;margin:26px 0 12px}'+
+  '.verdict{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:15px;color:#16263a;margin-bottom:6px}'+
+  '.summary{color:#5b6b7d;font-size:13px;margin-bottom:6px}'+
+  '.row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef2f6}'+
+  '.dot{width:10px;height:10px;border-radius:3px;margin-top:5px;flex-shrink:0}'+
+  '.dot.g{background:#59C3B4}.dot.r{background:#EF464B}.dot.a{background:#3f9d72}.dot.o{background:#9aa7b3}'+
+  '.m{color:#5b6b7d;font-size:13px}'+
+  '.tag{font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;color:#fff}'+
+  '.tag.g{background:#59C3B4;color:#08312b}.tag.a{background:#3f9d72}.tag.o{background:#9aa7b3}'+
+  'ol{padding-left:20px}ol li{margin-bottom:11px;font-size:14px}'+
+  '.write{border-bottom:1px solid #c9d4df;height:20px;margin-top:6px}'+
+  '.north{background:#1A4C81;color:#fff;border-radius:10px;padding:16px;font-size:13px;margin-top:24px}'+
+  '.north .s{color:#ADE0EE;font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:5px}'+
+  'footer{margin-top:30px;color:#5b6b7d;font-size:11px;text-align:center;border-top:1px solid #d6e1ec;padding-top:12px}'+
+  '.hint{background:#eef4f9;border:1px solid #d6e1ec;border-radius:8px;padding:10px 12px;font-size:12px;color:#5b6b7d;margin-bottom:16px}'+
+  '@media print{.hint{display:none}}'+
+  '</style></head><body>'+
+  '<div class="hint">Tip: to keep this as a PDF, use your browser\u2019s Print command and choose \u201CSave as PDF.\u201D</div>'+
+  '<div class="band">BLOOM 9\u201314 &nbsp;&middot;&nbsp; LOGIC MODEL v3 &nbsp;&middot;&nbsp; HS DESIGN COMMONS</div>'+
+  '<h1>Design Journey Plan</h1>'+
+  '<div class="meta">A starting template generated from your choices in Build a Transformative High School. &nbsp;Date: '+esc(P.date)+'</div>'+
+  '<h2>Where you landed</h2>'+
+  '<div class="verdict">'+esc(P.verdict)+'</div>'+
+  '<div class="summary">'+esc(P.summary)+'</div>'+
+  '<h2>1. The calls you made (Logic Model v3)</h2>'+callRows+
+  '<h2>2. Your grammar-of-schooling commitments</h2>'+
+  '<div class="summary">3rd Horizon moves reshape the grammar. 2nd Horizon moves are bridge work in the existing model. Open elements are decisions still on the table for your design team.</div>'+gramRows+
+  '<h2>3. Starting your next phase</h2><ol>'+promptRows+'</ol>'+
+  '<div class="north"><span class="s">The North Star</span>Thriving young adults who are healthy and whole, known and valued, and prepared to navigate meaningful options after high school, with the skills, relationships, and agency to contribute to a more just society.</div>'+
+  '<footer>Transcend partners with communities to create and spread extraordinary learning for all.</footer>'+
+  '</body></html>';
+}
+
+function planText(P){
+  let o=[];
+  o.push("BLOOM 9-14  .  LOGIC MODEL v3  .  HS DESIGN COMMONS");
+  o.push("DESIGN JOURNEY PLAN");
+  o.push("A starting template from Build a Transformative High School.  Date: "+P.date);
+  o.push("");
+  o.push("WHERE YOU LANDED");
+  o.push(P.verdict);
+  o.push(P.summary);
+  o.push("");
+  o.push("1. THE CALLS YOU MADE (LOGIC MODEL v3)");
+  P.calls.forEach(c=>{o.push("  ["+(c.ok?"v3":"  ")+"] "+c.leap);o.push("        "+c.line);});
+  o.push("");
+  o.push("2. YOUR GRAMMAR-OF-SCHOOLING COMMITMENTS");
+  P.grammar.forEach(g=>{o.push("  "+g.label+"  ["+g.horizon+"]");o.push("        "+g.move);});
+  o.push("");
+  o.push("3. STARTING YOUR NEXT PHASE");
+  P.prompts.forEach((p,i)=>{o.push("  "+(i+1)+". "+p);});
+  o.push("");
+  o.push("North Star: Thriving young adults who are healthy and whole, known and valued, and prepared to navigate meaningful options after high school, with the skills, relationships, and agency to contribute to a more just society.");
+  o.push("Transcend partners with communities to create and spread extraordinary learning for all.");
+  return o.join("\n");
+}
+
+function downloadPlan(correct,total,h3,h2,reached3,verdict){
+  const note=document.getElementById('dlnote');
+  try{
+    const P=buildPlan(correct,total,h3,h2,reached3,verdict);
+    const blob=new Blob([planHTML(P)],{type:'text/html'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='Bloom-9-14-Design-Journey-Plan.html';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1500);
+    note.textContent="Downloaded as an HTML page. Open it in any browser, and use Print to save it as a PDF if you want one.";
+  }catch(e){note.textContent="Download was blocked here. Try the Print or Copy buttons, or open this artifact in a full browser tab.";}
+}
+
+function printPlan(correct,total,h3,h2,reached3,verdict){
+  const note=document.getElementById('dlnote');
+  try{
+    const P=buildPlan(correct,total,h3,h2,reached3,verdict);
+    const w=window.open('','_blank');
+    if(!w){note.textContent="Your browser blocked the print window. Allow pop-ups, or use Download or Copy instead.";return;}
+    w.document.open();w.document.write(planHTML(P));w.document.close();
+    setTimeout(()=>{try{w.focus();w.print();}catch(e){}},400);
+    note.textContent="Opened a printable version. Choose Save as PDF in the print dialog.";
+  }catch(e){note.textContent="Could not open the print view here. Try Download or Copy, or open this artifact in a full browser tab.";}
+}
+
+function copyPlan(correct,total,h3,h2,reached3,verdict){
+  const note=document.getElementById('dlnote');
+  const P=buildPlan(correct,total,h3,h2,reached3,verdict);
+  const txt=planText(P);
+  const done=()=>{note.textContent="Copied to your clipboard. Paste it into a doc, an email, or your journey plan.";};
+  const fallback=()=>{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand('copy');done();}catch(e){note.textContent="Could not copy automatically. Use Download instead.";}
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fallback);}
+  else fallback();
+}
+
+renderScene();
+</script>
+</body>
+</html>
